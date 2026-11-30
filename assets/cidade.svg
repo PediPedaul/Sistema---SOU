@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="390" viewBox="0 0 600 390" fill="none">
+<defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="#d7e4d8" stroke-width=".6"/></pattern><pattern id="windows" width="19" height="23" patternUnits="userSpaceOnUse"><rect x="6" y="5" width="6" height="10" rx="1" fill="#658d81"/></pattern></defs>
+<path fill="#eaf0e6" d="M0 0h600v390H0z"/><path fill="url(#grid)" d="M0 0h600v390H0z"/>
+<path d="M-30 287L171 171 363 282 628 129" stroke="#fff" stroke-width="52"/><path d="M-30 287L171 171 363 282 628 129" stroke="#c7d2c6" stroke-width="35"/><path d="M-30 287L171 171 363 282 628 129" stroke="#fff" stroke-width="2" stroke-dasharray="12 13"/>
+<path d="M49 50L567 349" stroke="#fff" stroke-width="44"/><path d="M49 50L567 349" stroke="#c7d2c6" stroke-width="29"/><path d="M49 50L567 349" stroke="#fff" stroke-width="2" stroke-dasharray="12 13"/>
+<path d="M53 169l69-40 64 37-69 40zM351 125l95-55 89 52-95 55zM170 320l69-40 64 37-69 40z" fill="#c8dcb5"/>
+<path d="M193 145V49l70-40 65 38v97l-65 38z" fill="#afc5b5"/><path d="M193 49l70 40 65-42-65-38z" fill="#f7faf0"/><path d="M263 89v93l65-38V47z" fill="#598176"/><path d="M201 64l53 30v72l-53-30z" fill="url(#windows)"/><path d="M277 92v67m19-79v67m19-79v68" stroke="#a4b9a5" stroke-width="5"/>
+<path d="M80 149V95l38-22 42 24v54l-42 24z" fill="#c4ceac"/><path d="M80 95l38 23 42-21-42-24z" fill="#fffff2"/><path d="M118 118v57l42-24V97z" fill="#7d9a7a"/><path d="M89 110v25m15-17v26m27-22v26m15-34v26" stroke="#496e60" stroke-width="5"/>
+<path d="M394 223V151l54-31 47 28v72l-54 31z" fill="#d5d7ba"/><path d="M394 151l47 28 54-31-47-28z" fill="#fffff1"/><path d="M441 179v72l54-31v-72z" fill="#94ad92"/><path d="M405 169v39m16-30v39m32-31v40m16-49v39m16-48v39" stroke="#65867a" stroke-width="6"/>
+<path d="M213 296v-48l36-21 34 20v49l-36 21z" fill="#cad4c3"/><path d="M213 248l34 20 36-21-34-20z" fill="#fffdf1"/><path d="M247 268v49l36-21v-49z" fill="#84a18d"/><path d="M223 260v23m13-16v23m23-20v24m13-31v23" stroke="#4e7769" stroke-width="5"/>
+<g fill="#73976e" stroke="#456d58" stroke-width="3"><path d="M55 185v31m105 68v31m185-194v30m189 84v31"/><ellipse cx="55" cy="177" rx="15" ry="23"/><ellipse cx="160" cy="276" rx="15" ry="23"/><ellipse cx="345" cy="113" rx="15" ry="23"/><ellipse cx="534" cy="207" rx="15" ry="23"/></g>
+<g><ellipse cx="337" cy="215" rx="24" ry="10" fill="#6d9381" opacity=".2"/><path d="M337 214s-24-27-24-43a24 24 0 1148 0c0 16-24 43-24 43z" fill="#18584d" stroke="#fff" stroke-width="3"/><circle cx="337" cy="171" r="8" fill="#daedb5"/></g>
+<g><ellipse cx="146" cy="226" rx="18" ry="7" fill="#6d9381" opacity=".2"/><path d="M146 226s-18-21-18-33a18 18 0 1136 0c0 12-18 33-18 33z" fill="#78985c" stroke="#fff" stroke-width="3"/><circle cx="146" cy="193" r="6" fill="#fff"/></g>
+<rect x="28" y="331" width="127" height="30" rx="15" fill="#fff"/><circle cx="45" cy="346" r="4" fill="#18584d"/><text x="57" y="350" fill="#4b635b" font-family="Arial,sans-serif" font-size="10">Ilustração da cidade</text>
+</svg>

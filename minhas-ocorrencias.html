@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#20323F" />
+    <title>Meu Painel | SOU</title>
+    <link rel="icon" href="assets/marca.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/landing.css" />
+    <link rel="stylesheet" href="css/publicas.css" />
+    <link rel="stylesheet" href="css/conta.css" />
+    <link rel="stylesheet" href="css/painel.css" />
+    <link rel="stylesheet" href="./css/acompanhamento.css" />
+    <script src="js/storage.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/cidadaos-storage.js" defer></script>
+    <script src="js/cidadao-auth.js" defer></script>
+    <script src="js/acompanhamento.js" defer></script>
+    <script src="js/cidadao-ui.js" defer></script>
+    <script src="js/notificacoes-ui.js" defer></script>
+    <script src="js/minhas-ocorrencias.js" defer></script>
+  </head>
+  <body class="public-page" data-page="painel" data-root=".">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="institutional-bar">
+      <div class="container">
+        <span>Participação cidadã · Cuidado com a cidade</span><span>Projeto acadêmico</span>
+      </div>
+    </div>
+    <header class="site-header" data-header></header>
+    <main id="conteudo" class="registration-main container personal-main">
+      <p id="painel-mensagem" class="visual-message" role="status" hidden></p>
+      <p id="painel-recuperacao" class="personal-recovery" hidden>
+        <a href="minhas-ocorrencias.html">Recarregar painel</a> ·
+        <a href="login.html?retorno=painel">Entrar na conta cidadã</a>
+      </p>
+      <div id="painel-conteudo" hidden>
+        <p class="breadcrumb"><a href="index.html">Início</a> / Meu Painel</p>
+        <div class="registration-heading personal-heading">
+          <div>
+            <p class="eyebrow">SOU · ÁREA DO CIDADÃO</p>
+            <h1>Meu Painel</h1>
+            <p id="painel-saudacao" class="personal-greeting"></p>
+            <p class="personal-support">
+              Este painel reúne os registros vinculados à sua conta. Ocorrências feitas como
+              visitante continuam disponíveis pela consulta de protocolo.
+            </p>
+          </div>
+          <a class="button button-primary" href="nova-ocorrencia.html"
+            >Registrar ocorrência <span aria-hidden="true">→</span></a
+          >
+        </div>
+        <dl class="personal-stats" aria-label="Indicadores de todas as suas ocorrências">
+          <div>
+            <dt>Total de ocorrências</dt>
+            <dd id="painel-total">—</dd>
+          </div>
+          <div>
+            <dt>Aguardando atendimento</dt>
+            <dd id="painel-aguardando">—</dd>
+          </div>
+          <div>
+            <dt>Em andamento</dt>
+            <dd id="painel-andamento">—</dd>
+          </div>
+          <div>
+            <dt>Resolvidas</dt>
+            <dd id="painel-resolvidas">—</dd>
+          </div>
+        </dl>
+        <p class="field-help personal-stats-note">
+          Aguardando atendimento inclui Recebida e Em análise. Canceladas entram no total, mas não
+          nas resolvidas. Os indicadores consideram todos os seus registros, independentemente dos
+          filtros.
+        </p>
+        <section class="form-card personal-records" aria-labelledby="painel-lista-titulo">
+          <div class="personal-section-heading">
+            <p class="eyebrow">ACOMPANHAMENTO</p>
+            <h2 id="painel-lista-titulo">Minhas ocorrências</h2>
+            <p>Seus registros mais recentes aparecem primeiro.</p>
+          </div>
+          <form id="painel-filtros" role="search">
+            <fieldset
+              id="painel-filtros-campos"
+              class="occurrence-fields personal-filters"
+              disabled
+            >
+              <legend class="visually-hidden">Filtrar suas ocorrências</legend>
+              <div class="form-field">
+                <label for="painel-protocolo">Pesquisar protocolo</label
+                ><input
+                  id="painel-protocolo"
+                  type="search"
+                  maxlength="100"
+                  placeholder="Ex.: OC-2026-0001"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </div>
+              <div class="form-field">
+                <label for="painel-status">Status</label
+                ><select id="painel-status">
+                  <option value="">Todos os status</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="painel-tipo">Tipo da ocorrência</label
+                ><select id="painel-tipo">
+                  <option value="">Todos os tipos</option>
+                </select>
+              </div>
+              <button id="painel-limpar" class="button button-secondary" type="button">
+                Limpar filtros
+              </button>
+            </fieldset>
+          </form>
+          <p id="painel-contagem" class="field-help personal-count" role="status"></p>
+          <div id="painel-lista" class="personal-list"></div>
+          <div id="painel-vazio" class="personal-empty" hidden>
+            <span aria-hidden="true">01 /</span>
+            <h3>Você ainda não registrou nenhuma ocorrência.</h3>
+            <p>
+              Quando você registrar um problema urbano estando conectado à sua conta, ele aparecerá
+              aqui.
+            </p>
+            <a class="button button-primary" href="nova-ocorrencia.html"
+              >Registrar minha primeira ocorrência</a
+            >
+          </div>
+          <p id="painel-sem-resultados" class="visual-message" role="status" hidden>
+            Nenhuma das suas ocorrências corresponde aos filtros. Use “Limpar filtros” para
+            restaurar a listagem completa.
+          </p>
+        </section>
+        <aside class="academic-notice registration-notice">
+          <span class="notice-icon" aria-hidden="true">i</span>
+          <p>
+            <strong>Área pessoal demonstrativa</strong><br />O isolamento entre contas é local e
+            pode ser alterado pelo navegador. Não é uma garantia de privacidade ou controle de
+            acesso para produção. A consulta pública por protocolo continua disponível.
+          </p>
+        </aside>
+      </div>
+    </main>
+    <footer class="site-footer" data-footer></footer>
+    <noscript><p class="noscript">Ative o JavaScript para acessar suas ocorrências.</p></noscript>
+  </body>
+</html>

@@ -1,0 +1,434 @@
+.admin-page .admin-main {
+  padding-block: 24px 42px;
+}
+.admin-page .admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  margin-bottom: 34px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.admin-page .admin-toolbar > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.admin-page .admin-toolbar > a:hover,
+.admin-page .admin-toolbar > a[aria-current="page"] {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.admin-page .admin-toolbar .button {
+  margin-left: auto;
+  width: auto;
+  min-width: 85px;
+}
+.admin-page .registration-heading h1 {
+  font-size: clamp(36px, 3.5vw, 50px);
+}
+.admin-page .registration-heading > p:not(.eyebrow) {
+  font-size: 15px;
+}
+.admin-page .section-heading {
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.admin-page .section-heading h2 {
+  font: 400 30px/1.15 var(--font-editorial);
+  letter-spacing: -0.03em;
+}
+.admin-page .section-heading > p {
+  max-width: 270px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Acesso: apresentação institucional ao lado do formulário existente. */
+.admin-page .admin-login-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  max-width: 1040px;
+  margin: 0 auto 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.admin-page .admin-login-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 40px;
+  background-color: var(--dark);
+  color: var(--white);
+  background-image:
+    linear-gradient(#fffcf508 1px, transparent 1px),
+    linear-gradient(90deg, #fffcf508 1px, transparent 1px);
+  background-size: 38px 38px;
+}
+.admin-page .admin-wordmark {
+  font: 44px/1 var(--font-editorial);
+  letter-spacing: -0.06em;
+}
+.admin-page .admin-login-intro .eyebrow {
+  color: var(--sage);
+  font-size: 10px;
+  line-height: 1.6;
+}
+.admin-page .admin-login-intro h2 {
+  font: 400 clamp(32px, 3vw, 42px) / 1.1 var(--font-editorial);
+  letter-spacing: -0.035em;
+  margin-bottom: 22px;
+  text-wrap: balance;
+}
+.admin-page .admin-login-intro p:not(.eyebrow) {
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 0;
+}
+.admin-page .admin-login-intro .admin-login-caption {
+  font-size: 11px;
+  padding-top: 20px;
+  border-top: 1px solid #fffcf54d;
+}
+.admin-page .login-card {
+  width: 100%;
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  padding: 40px;
+  background: transparent;
+}
+.admin-page .login-card h1 {
+  font: 400 clamp(30px, 3vw, 40px) / 1.08 var(--font-editorial);
+  letter-spacing: -0.04em;
+  margin-bottom: 18px;
+}
+.admin-page .login-description {
+  line-height: 1.65;
+  margin-bottom: 28px;
+}
+.admin-page .login-card .submit-button {
+  margin-top: 2px;
+}
+.admin-page .demo-credentials {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--sage);
+  border-radius: 2px;
+  padding: 16px 18px;
+  margin: 26px 0 12px;
+  color: var(--ink);
+}
+.admin-page .demo-credentials code {
+  font-size: 13px;
+  color: var(--dark);
+}
+.admin-page .admin-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Indicadores reais: a cor apoia o rótulo, sem substituir a informação. */
+.admin-page .admin-stats {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.admin-page .admin-stats > div {
+  min-width: 0;
+  padding: 22px 18px;
+  background: var(--white);
+  color: var(--dark);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--marker-color, var(--dark));
+  border-radius: var(--radius);
+}
+.admin-page .admin-stats > div:first-child {
+  background: var(--dark);
+  color: var(--white);
+  border-color: var(--dark);
+}
+.admin-page .admin-stats dt {
+  font-size: 12px;
+  min-height: 34px;
+  line-height: 1.45;
+}
+.admin-page .admin-stats dd {
+  font-size: 38px;
+  line-height: 1.1;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* Lista de atendimento: mantém todas as colunas e ações acessíveis. */
+.admin-page .admin-table-card {
+  padding: 28px;
+}
+.admin-page .admin-filters {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 0.9fr) minmax(0, 1.5fr) auto;
+  gap: 14px;
+  padding-block: 22px;
+  margin-bottom: 18px;
+}
+.admin-page .admin-filters .form-field {
+  margin: 0;
+  min-width: 0;
+}
+.admin-page .admin-filters .form-field:last-of-type {
+  grid-column: auto;
+}
+.admin-page .admin-filters label {
+  font-size: 12px;
+}
+.admin-page .admin-filters input,
+.admin-page .admin-filters select {
+  font-size: 14px;
+  padding-inline: 10px;
+}
+.admin-page .admin-filters .button {
+  min-height: 48px;
+}
+.admin-page .admin-table-help {
+  display: none;
+  margin-top: 10px;
+}
+.admin-page .table-scroll {
+  border-radius: 2px;
+  border-color: var(--line);
+  overflow-x: auto;
+  max-width: 100%;
+}
+.admin-page .table-scroll:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+.admin-page .occurrences-table {
+  min-width: 850px;
+  font-size: 13px;
+}
+.admin-page .occurrences-table th {
+  padding: 16px;
+  background: var(--paper);
+  color: var(--dark);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.admin-page .occurrences-table td {
+  padding: 18px 16px;
+  line-height: 1.5;
+  border-color: var(--line);
+}
+.admin-page .occurrences-table td:first-child {
+  color: var(--dark);
+  font-size: 13px;
+  font-weight: 600;
+}
+.admin-page .occurrences-table tbody tr:hover,
+.admin-page .occurrences-table tbody tr:focus-within {
+  background: #a7b9a512;
+}
+.admin-page .occurrences-table .status-badge {
+  padding: 6px 9px;
+  font-size: 11px;
+}
+.admin-page .table-action {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 9px 12px;
+  min-height: 44px;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--white);
+  text-decoration: none;
+}
+.admin-page .table-action:hover {
+  border-color: var(--primary);
+  background: var(--paper);
+}
+.admin-page #admin-vazio {
+  text-align: center;
+  padding-block: 28px;
+}
+
+/* Dados em leitura à esquerda; os campos editáveis ficam em área própria. */
+.admin-page .admin-edit-grid {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+.admin-page .admin-edit-grid .occurrence-detail {
+  margin: 0;
+  padding: 30px;
+}
+.admin-page .admin-edit-card {
+  padding: 30px;
+  border-top: 3px solid var(--primary);
+}
+.admin-page .admin-edit-card > h2 {
+  font: 400 32px/1.15 var(--font-editorial);
+  letter-spacing: -0.03em;
+  margin-bottom: 14px;
+}
+.admin-page .admin-edit-intro {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+.admin-page .admin-edit-card textarea {
+  min-height: 220px;
+}
+.admin-page .admin-back {
+  margin-top: 16px;
+}
+.admin-page .map-detail-title {
+  font: 400 25px/1.2 var(--font-editorial);
+  letter-spacing: -0.025em;
+  margin: 0 0 18px;
+}
+.admin-page .admin-detail-map {
+  height: 320px;
+  cursor: grab;
+}
+.admin-page #edicao-mensagem:not(.is-error) {
+  border-left-color: var(--sage);
+  background: #a7b9a518;
+}
+
+@media (max-width: 1150px) {
+  .admin-page .admin-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .admin-page .admin-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .admin-page .admin-filters .button {
+    justify-self: start;
+  }
+  .admin-page .admin-table-help {
+    display: block;
+  }
+}
+@media (max-width: 1000px) {
+  .admin-page .admin-edit-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-page .admin-login-intro,
+  .admin-page .login-card {
+    padding: 30px;
+  }
+}
+@media (max-width: 800px) {
+  .admin-page .admin-login-layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 620px;
+  }
+  .admin-page .admin-login-intro {
+    gap: 28px;
+  }
+  .admin-page .admin-login-intro h2 {
+    max-width: 440px;
+  }
+  .admin-page .admin-table-card {
+    padding: 24px;
+  }
+  .admin-page .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .admin-page .section-heading > p {
+    max-width: none;
+    margin: 0;
+  }
+}
+@media (max-width: 600px) {
+  .admin-page .admin-toolbar {
+    gap: 8px 18px;
+    margin-bottom: 28px;
+  }
+  .admin-page .admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .admin-page .admin-stats > div {
+    padding: 18px 14px;
+  }
+  .admin-page .admin-stats dt {
+    min-height: 34px;
+  }
+  .admin-page .admin-stats dd {
+    font-size: 34px;
+  }
+  .admin-page .admin-filters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .admin-page .admin-filters .button {
+    width: 100%;
+  }
+  .admin-page .admin-filters input,
+  .admin-page .admin-filters select {
+    font-size: 16px;
+  }
+}
+@media (max-width: 500px) {
+  .admin-page .admin-main {
+    padding-block: 20px 30px;
+  }
+  .admin-page .admin-login-intro,
+  .admin-page .login-card {
+    padding: 26px 22px;
+  }
+  .admin-page .admin-login-intro {
+    gap: 24px;
+  }
+  .admin-page .admin-login-intro h2 {
+    font-size: 32px;
+  }
+  .admin-page .admin-wordmark {
+    font-size: 36px;
+  }
+  .admin-page .login-card h1 {
+    font-size: 34px;
+  }
+  .admin-page .admin-table-card {
+    padding: 18px;
+  }
+  .admin-page .section-heading h2 {
+    font-size: 28px;
+  }
+  .admin-page .admin-edit-grid {
+    gap: 22px;
+  }
+  .admin-page .admin-edit-grid .occurrence-detail,
+  .admin-page .admin-edit-card {
+    padding: 22px 18px;
+  }
+  .admin-page .admin-edit-card > h2 {
+    font-size: 29px;
+  }
+  .admin-page .admin-detail-map {
+    height: 290px;
+  }
+}

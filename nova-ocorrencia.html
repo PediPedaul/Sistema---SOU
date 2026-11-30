@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#20323F" />
+    <title>Nova ocorrência | Ocorrências Urbanas</title>
+    <link rel="icon" href="./assets/marca.svg" type="image/svg+xml" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/landing.css" />
+    <link rel="stylesheet" href="./css/publicas.css" />
+    <link rel="stylesheet" href="./css/conta.css" />
+    <link rel="stylesheet" href="./css/anexos.css" />
+    <link rel="stylesheet" href="./css/acompanhamento.css" />
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+      defer
+    ></script>
+    <script src="./js/storage.js" defer></script>
+    <script src="./js/app.js" defer></script>
+    <script src="./js/cidadaos-storage.js" defer></script>
+    <script src="./js/cidadao-auth.js" defer></script>
+    <script src="./js/acompanhamento.js" defer></script>
+    <script src="./js/cidadao-ui.js" defer></script>
+    <script src="./js/notificacoes-ui.js" defer></script>
+    <script src="./js/mapa.js" defer></script>
+    <script src="./js/anexos.js" defer></script>
+    <script src="./js/anexos-ui.js" defer></script>
+    <script src="./js/ocorrencias.js" defer></script>
+  </head>
+  <body class="public-page" data-page="nova" data-root=".">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="institutional-bar">
+      <div class="container">
+        <span>Participação cidadã · Cuidado com a cidade</span><span>Projeto acadêmico</span>
+      </div>
+    </div>
+    <header class="site-header" data-header></header>
+    <main id="conteudo" class="registration-main container">
+      <p class="breadcrumb"><a href="./index.html">Início</a> / Nova ocorrência</p>
+      <div class="registration-heading">
+        <p class="eyebrow">PORTAL DO CIDADÃO · NOVA OCORRÊNCIA</p>
+        <h1 id="titulo">Registrar ocorrência</h1>
+        <p>Ajude a melhorar sua cidade informando um problema urbano.</p>
+        <p class="page-intro-note">
+          Selecione o local no mapa, preencha os detalhes e guarde o protocolo para acompanhar.
+          Localização e detalhes são obrigatórios. Fotografias são opcionais.
+        </p>
+      </div>
+      <p class="storage-error" data-storage-error role="alert" hidden></p>
+      <form id="form-ocorrencia" aria-labelledby="titulo" novalidate>
+        <div class="registration-grid">
+          <section class="form-card location-card" aria-labelledby="titulo-local">
+            <div class="form-section-heading">
+              <span class="process-number" aria-hidden="true">01 /</span>
+              <div>
+                <h2 id="titulo-local">Onde está o problema?</h2>
+                <p id="instrucao-mapa">
+                  Clique no mapa para marcar o local. Clique em outro ponto para reposicionar.
+                </p>
+              </div>
+            </div>
+            <div
+              id="mapa-cadastro"
+              class="registration-map"
+              tabindex="0"
+              role="region"
+              aria-label="Mapa para selecionar a localização da ocorrência"
+              aria-describedby="instrucao-mapa localizacao-erro"
+            ></div>
+            <p id="mapa-aviso" class="map-notice" role="status">
+              Carregando mapa… É necessário acesso à internet.
+            </p>
+            <div class="location-details">
+              <p id="localizacao-texto" aria-live="polite">Nenhum local selecionado.</p>
+              <dl class="coordinates">
+                <div>
+                  <dt>Latitude</dt>
+                  <dd id="latitude-texto">—</dd>
+                </div>
+                <div>
+                  <dt>Longitude</dt>
+                  <dd id="longitude-texto">—</dd>
+                </div>
+              </dl>
+              <input type="hidden" id="latitude" name="latitude" />
+              <input type="hidden" id="longitude" name="longitude" />
+              <p id="localizacao-erro" class="field-error" hidden></p>
+              <p class="field-help">
+                Pelo teclado: use as setas e +/− no mapa e pressione Enter para selecionar o centro.
+                Visualização inicial: Criciúma/SC.
+              </p>
+            </div>
+          </section>
+
+          <section class="form-card" aria-labelledby="titulo-detalhes">
+            <div class="form-section-heading">
+              <span class="process-number" aria-hidden="true">02 /</span>
+              <div>
+                <h2 id="titulo-detalhes">Conte o que aconteceu</h2>
+                <p>As informações ajudam a entender a situação.</p>
+              </div>
+            </div>
+            <fieldset id="campos-ocorrencia" class="occurrence-fields">
+              <legend class="visually-hidden">Detalhes obrigatórios da ocorrência</legend>
+              <div class="form-field">
+                <label for="tipo">Tipo da ocorrência</label
+                ><select id="tipo" name="tipo" required aria-describedby="tipo-erro">
+                  <option value="">Selecione o tipo</option>
+                </select>
+                <p class="field-error" id="tipo-erro" hidden></p>
+              </div>
+              <div class="form-field">
+                <label for="gravidade">Gravidade</label
+                ><select id="gravidade" name="gravidade" required aria-describedby="gravidade-erro">
+                  <option value="">Selecione a gravidade</option>
+                </select>
+                <p class="field-error" id="gravidade-erro" hidden></p>
+              </div>
+              <div class="form-field">
+                <label for="descricao">Descrição</label
+                ><textarea
+                  id="descricao"
+                  name="descricao"
+                  rows="6"
+                  maxlength="5000"
+                  required
+                  placeholder="Descreva o problema e inclua pontos de referência que ajudem a localizar…"
+                  aria-describedby="descricao-ajuda descricao-contagem descricao-erro"
+                ></textarea>
+                <div class="description-help">
+                  <p id="descricao-ajuda" class="field-help">
+                    Informe detalhes do problema, sem dados pessoais.
+                  </p>
+                  <span id="descricao-contagem" class="field-help">0 / 5000</span>
+                </div>
+                <p class="field-error" id="descricao-erro" hidden></p>
+              </div>
+              <section class="photo-upload" aria-labelledby="fotos-titulo">
+                <div class="form-section-heading">
+                  <span class="process-number" aria-hidden="true">03 /</span>
+                  <div>
+                    <h2 id="fotos-titulo">Fotografias do problema</h2>
+                    <p>
+                      Adicione até três fotografias para ajudar na identificação e avaliação do
+                      problema.
+                    </p>
+                  </div>
+                </div>
+                <label for="fotografias" class="visually-hidden"
+                  >Selecionar fotografias do problema (opcional)</label
+                >
+                <input
+                  id="fotografias"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  multiple
+                  class="visually-hidden"
+                  tabindex="-1"
+                  aria-describedby="fotos-limites fotos-contagem"
+                />
+                <button
+                  id="adicionar-fotografias"
+                  type="button"
+                  class="button button-secondary"
+                  aria-controls="fotografias"
+                  disabled
+                >
+                  <span aria-hidden="true">▧</span> Adicionar fotografias
+                </button>
+                <p id="fotos-limites" class="field-help">
+                  JPG/JPEG, PNG ou WebP. Até 3 imagens, 5 MB por arquivo e 15 MB no total.
+                </p>
+                <p id="fotos-contagem" class="field-help" role="status">
+                  0 / 3 fotografias selecionadas
+                </p>
+                <p id="fotos-mensagem" class="visual-message" role="status" hidden></p>
+                <p id="fotos-recuperacao" class="field-help" hidden>
+                  Para revisar arquivos preservados, acesse
+                  <a href="admin/dashboard.html#recuperacao-fotos"
+                    >Administração → Fotografias pendentes</a
+                  >. O acesso exige o login administrativo de demonstração.
+                </p>
+                <div id="fotos-previa" class="photo-grid"></div>
+                <p class="field-help">
+                  As fotos ficam somente neste navegador e estarão disponíveis na consulta pública
+                  pelo protocolo. Evite rostos, documentos e dados pessoais. Limpar os dados do
+                  navegador também remove as fotos.
+                </p>
+              </section>
+              <p class="submit-note">
+                O registro será recebido para análise. Se você estiver conectado, ele será associado
+                à conta ativa no momento do salvamento. Visitantes também podem registrar. Guarde o
+                protocolo exibido ao concluir.
+              </p>
+              <button
+                id="cadastrar"
+                class="button button-primary submit-button"
+                type="submit"
+                disabled
+              >
+                Registrar ocorrência <span aria-hidden="true">→</span>
+              </button>
+            </fieldset>
+            <p id="cadastro-erro" class="storage-error" role="alert" hidden></p>
+            <div id="fotos-decisao" class="photo-decision" hidden>
+              <p>
+                O envio não foi concluído. Suas fotografias continuam selecionadas. Você pode tentar
+                novamente, cancelar este envio para revisar o formulário ou registrar sem
+                fotografias.
+              </p>
+              <div class="photo-actions">
+                <button id="fotos-tentar" type="button" class="button button-primary">
+                  Tentar novamente
+                </button>
+                <button id="fotos-cancelar" type="button" class="button button-secondary">
+                  Cancelar envio
+                </button>
+                <button id="fotos-continuar" type="button" class="button button-secondary">
+                  Registrar sem fotografias
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </form>
+
+      <section
+        id="cadastro-sucesso"
+        class="success-card"
+        aria-labelledby="sucesso-titulo"
+        tabindex="-1"
+        hidden
+      >
+        <span class="success-icon" aria-hidden="true">✓</span>
+        <p class="eyebrow">REGISTRO CONCLUÍDO</p>
+        <h2 id="sucesso-titulo">Ocorrência registrada com sucesso!</h2>
+        <p>Guarde este número para consultar os detalhes e acompanhar sua ocorrência.</p>
+        <p id="fotos-recibo" class="field-help" hidden></p>
+        <div class="protocol-box">
+          <span>Seu protocolo é:</span><strong id="protocolo-gerado"></strong
+          ><button
+            id="copiar-protocolo"
+            class="button button-secondary copy-protocol"
+            type="button"
+          >
+            Copiar protocolo
+          </button>
+          <p id="copia-mensagem" class="field-help" role="status" hidden></p>
+        </div>
+        <dl class="receipt-details">
+          <div>
+            <dt>Status inicial</dt>
+            <dd>Recebida</dd>
+          </div>
+          <div>
+            <dt>Data do registro</dt>
+            <dd id="data-registro"></dd>
+          </div>
+        </dl>
+        <p class="field-help">
+          Seu registro foi salvo neste navegador. Copie o protocolo acima e informe-o na página de
+          consulta.
+        </p>
+        <div class="success-actions">
+          <a class="button button-primary" href="./consultar.html">Consultar protocolo</a
+          ><button id="nova-ocorrencia" class="button button-secondary" type="button">
+            Registrar outra ocorrência</button
+          ><a class="button button-secondary" href="./index.html">Voltar para o início</a>
+        </div>
+      </section>
+      <aside class="academic-notice registration-notice">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <p>
+          <strong>Versão 2.1 · Demonstração acadêmica</strong><br />Os registros ficam apenas neste
+          navegador e não são enviados a um órgão público.
+        </p>
+      </aside>
+    </main>
+    <footer class="site-footer" data-footer></footer>
+    <noscript
+      ><p class="noscript">
+        Ative o JavaScript para usar o mapa e registrar uma ocorrência.
+      </p></noscript
+    >
+  </body>
+</html>

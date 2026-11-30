@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#20323F" />
+    <title>Mapa de ocorrências | Ocorrências Urbanas</title>
+    <link rel="icon" href="./assets/marca.svg" type="image/svg+xml" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/landing.css" />
+    <link rel="stylesheet" href="./css/publicas.css" />
+    <link rel="stylesheet" href="./css/conta.css" />
+    <link rel="stylesheet" href="./css/acompanhamento.css" />
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+      defer
+    ></script>
+    <script src="./js/storage.js" defer></script>
+    <script src="./js/app.js" defer></script>
+    <script src="./js/cidadaos-storage.js" defer></script>
+    <script src="./js/cidadao-auth.js" defer></script>
+    <script src="./js/acompanhamento.js" defer></script>
+    <script src="./js/cidadao-ui.js" defer></script>
+    <script src="./js/notificacoes-ui.js" defer></script>
+    <script src="./js/mapa.js" defer></script>
+    <script src="./js/mapa-geral.js" defer></script>
+  </head>
+  <body class="public-page" data-page="mapa" data-root=".">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="institutional-bar">
+      <div class="container">
+        <span>Participação cidadã · Cuidado com a cidade</span><span>Projeto acadêmico</span>
+      </div>
+    </div>
+    <header class="site-header" data-header></header>
+    <main id="conteudo" class="registration-main container">
+      <p class="breadcrumb"><a href="./index.html">Início</a> / Mapa de ocorrências</p>
+      <div class="registration-heading">
+        <p class="eyebrow">PORTAL DO CIDADÃO · MAPA DE OCORRÊNCIAS</p>
+        <h1 id="titulo">Mapa de ocorrências</h1>
+        <p>Explore os problemas urbanos registrados e acompanhe a situação de cada ocorrência.</p>
+        <p class="page-intro-note">
+          Clique em um marcador para ver o protocolo, o tipo, a gravidade e o status.
+        </p>
+      </div>
+      <p class="storage-error" data-storage-error role="alert" hidden></p>
+      <section class="form-card overview-map-card" aria-label="Ocorrências cadastradas no mapa">
+        <div class="map-toolbar">
+          <p id="mapa-contagem" role="status">Carregando ocorrências…</p>
+          <button id="enquadrar-ocorrencias" class="button button-secondary" type="button" disabled>
+            Enquadrar todas <span aria-hidden="true">◎</span>
+          </button>
+        </div>
+        <div
+          id="mapa-geral"
+          class="registration-map overview-map"
+          tabindex="0"
+          role="region"
+          aria-label="Mapa geral de ocorrências urbanas"
+          aria-describedby="mapa-instrucao"
+        ></div>
+        <p id="mapa-aviso" class="map-notice" role="status">
+          Carregando mapa… É necessário acesso à internet.
+        </p>
+        <p id="mapa-mensagem" class="visual-message" role="status" hidden></p>
+        <ul class="map-legend" aria-label="Legenda dos status">
+          <li><span class="legend-dot status-recebida" aria-hidden="true"></span>Recebida</li>
+          <li><span class="legend-dot status-analise" aria-hidden="true"></span>Em análise</li>
+          <li><span class="legend-dot status-andamento" aria-hidden="true"></span>Em andamento</li>
+          <li><span class="legend-dot status-resolvida" aria-hidden="true"></span>Resolvida</li>
+          <li><span class="legend-dot status-cancelada" aria-hidden="true"></span>Cancelada</li>
+        </ul>
+        <div class="form-field map-locator">
+          <label for="ocorrencia-no-mapa">Localizar um registro no mapa</label
+          ><select id="ocorrencia-no-mapa" disabled>
+            <option value="">Selecione uma ocorrência</option>
+          </select>
+          <p id="mapa-instrucao" class="field-help">
+            Você também pode usar esta lista para abrir o popup de registros que estejam no mesmo
+            ponto.
+          </p>
+        </div>
+      </section>
+      <aside class="academic-notice registration-notice">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <p>
+          <strong>Demonstração acadêmica</strong><br />São exibidos os registros deste navegador,
+          incluindo os exemplos fictícios. Nenhum dado é enviado a um órgão público.
+        </p>
+      </aside>
+    </main>
+    <footer class="site-footer" data-footer></footer>
+    <noscript
+      ><p class="noscript">Ative o JavaScript para carregar o mapa de ocorrências.</p></noscript
+    >
+  </body>
+</html>

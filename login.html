@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#20323F" />
+    <title>Login do cidadão | SOU</title>
+    <link rel="icon" href="assets/marca.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/landing.css" />
+    <link rel="stylesheet" href="css/publicas.css" />
+    <link rel="stylesheet" href="css/conta.css" />
+    <link rel="stylesheet" href="./css/acompanhamento.css" />
+    <script src="js/storage.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/cidadaos-storage.js" defer></script>
+    <script src="js/cidadao-auth.js" defer></script>
+    <script src="js/acompanhamento.js" defer></script>
+    <script src="js/cidadao-ui.js" defer></script>
+    <script src="js/notificacoes-ui.js" defer></script>
+  </head>
+  <body class="public-page" data-page="conta" data-root="." data-conta="login">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="institutional-bar">
+      <div class="container">
+        <span>Participação cidadã · Cuidado com a cidade</span><span>Projeto acadêmico</span>
+      </div>
+    </div>
+    <header class="site-header" data-header></header>
+    <main id="conteudo" class="registration-main container account-main">
+      <p class="breadcrumb"><a href="index.html">Início</a> / Login do cidadão</p>
+      <div class="registration-heading">
+        <p class="eyebrow">SOU · CONTA DO CIDADÃO</p>
+        <h1 id="titulo">Entrar no SOU</h1>
+        <p>Acesse sua conta de cidadão neste navegador.</p>
+      </div>
+      <section class="form-card account-card" aria-labelledby="titulo">
+        <p id="conta-orientacao" class="visual-message" role="status" hidden>
+          Entre na sua conta de cidadão para continuar ao Meu Painel.
+        </p>
+        <form id="conta-form" aria-labelledby="titulo" novalidate>
+          <fieldset id="conta-campos" class="occurrence-fields">
+            <legend class="visually-hidden">Credenciais do cidadão</legend>
+            <div class="form-field">
+              <label for="conta-email">E-mail</label>
+              <input
+                id="conta-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                maxlength="254"
+                autocapitalize="none"
+                spellcheck="false"
+                required
+                aria-describedby="conta-email-erro"
+              />
+              <p id="conta-email-erro" class="field-error" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="conta-senha">Senha</label>
+              <input
+                id="conta-senha"
+                name="senha"
+                type="password"
+                autocomplete="current-password"
+                maxlength="1024"
+                required
+                aria-describedby="conta-senha-erro"
+              />
+              <p id="conta-senha-erro" class="field-error" hidden></p>
+            </div>
+            <button id="conta-enviar" class="button button-primary submit-button" type="submit">
+              Entrar
+            </button>
+          </fieldset>
+        </form>
+        <p id="conta-mensagem" class="visual-message is-error" role="alert" hidden></p>
+        <p class="account-switch">Ainda não tem conta? <a href="cadastro.html">Criar conta</a></p>
+        <a class="account-home" href="index.html"
+          ><span aria-hidden="true">←</span> Voltar à página inicial</a
+        >
+      </section>
+      <aside class="academic-notice registration-notice">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <p>
+          <strong>Autenticação demonstrativa</strong><br />Contas e sessões são controladas pelo
+          navegador e podem ser alteradas localmente. Use dados fictícios. Este sistema não oferece
+          autenticação segura para produção.
+        </p>
+      </aside>
+      <p class="account-public-note">
+        Você pode <a href="nova-ocorrencia.html">registrar uma ocorrência sem login</a>. O acesso da
+        equipe permanece em <a href="admin/login.html">Administração</a>.
+      </p>
+    </main>
+    <footer class="site-footer" data-footer></footer>
+    <noscript><p class="noscript">Ative o JavaScript para fazer login.</p></noscript>
+  </body>
+</html>

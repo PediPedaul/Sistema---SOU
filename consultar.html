@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#20323F" />
+    <title>Consultar protocolo | Ocorrências Urbanas</title>
+    <link rel="icon" href="./assets/marca.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/landing.css" />
+    <link rel="stylesheet" href="./css/publicas.css" />
+    <link rel="stylesheet" href="./css/conta.css" />
+    <link rel="stylesheet" href="./css/anexos.css" />
+    <link rel="stylesheet" href="./css/acompanhamento.css" />
+    <script src="./js/storage.js" defer></script>
+    <script src="./js/app.js" defer></script>
+    <script src="./js/cidadaos-storage.js" defer></script>
+    <script src="./js/cidadao-auth.js" defer></script>
+    <script src="./js/acompanhamento.js" defer></script>
+    <script src="./js/cidadao-ui.js" defer></script>
+    <script src="./js/notificacoes-ui.js" defer></script>
+    <script src="./js/anexos.js" defer></script>
+    <script src="./js/anexos-ui.js" defer></script>
+    <script src="./js/consulta.js" defer></script>
+  </head>
+  <body class="public-page" data-page="consulta" data-root=".">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="institutional-bar">
+      <div class="container">
+        <span>Participação cidadã · Cuidado com a cidade</span><span>Projeto acadêmico</span>
+      </div>
+    </div>
+    <header class="site-header" data-header></header>
+    <main id="conteudo" class="registration-main container consultation-main">
+      <p class="breadcrumb"><a href="./index.html">Início</a> / Consultar protocolo</p>
+      <div class="registration-heading">
+        <p class="eyebrow">PORTAL DO CIDADÃO · ACOMPANHAMENTO</p>
+        <h1 id="titulo">Acompanhe sua ocorrência</h1>
+        <p>Consulte o andamento de sua solicitação utilizando o número do protocolo.</p>
+      </div>
+      <form id="form-consulta" class="form-card search-card" novalidate>
+        <label for="protocolo">Número do protocolo</label>
+        <div class="search-controls">
+          <input
+            id="protocolo"
+            name="protocolo"
+            type="text"
+            required
+            maxlength="100"
+            placeholder="OC-2026-0001"
+            spellcheck="false"
+            autocapitalize="characters"
+            aria-describedby="protocolo-ajuda consulta-mensagem"
+          /><button id="consultar" class="button button-primary" type="submit">
+            Consultar protocolo <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <p id="protocolo-ajuda" class="field-help">
+          Use o número recebido no cadastro. Letras minúsculas e espaços são aceitos.
+        </p>
+      </form>
+      <p id="consulta-mensagem" class="visual-message" role="status" hidden></p>
+      <p class="storage-error" data-storage-error role="alert" hidden></p>
+      <section
+        id="consulta-resultado"
+        class="form-card occurrence-detail"
+        aria-labelledby="resultado-protocolo"
+        tabindex="-1"
+        hidden
+      >
+        <div class="detail-heading">
+          <div>
+            <p class="eyebrow">DETALHES DA OCORRÊNCIA</p>
+            <h2 id="resultado-protocolo"></h2>
+          </div>
+          <span id="resultado-status" class="status-badge"></span>
+        </div>
+        <dl class="detail-grid">
+          <div>
+            <dt>Tipo da ocorrência</dt>
+            <dd id="resultado-tipo"></dd>
+          </div>
+          <div>
+            <dt>Gravidade</dt>
+            <dd id="resultado-gravidade"></dd>
+          </div>
+          <div>
+            <dt>Data de criação</dt>
+            <dd><time id="resultado-dataCriacao"></time></dd>
+          </div>
+          <div>
+            <dt>Última atualização</dt>
+            <dd><time id="resultado-dataAtualizacao"></time></dd>
+          </div>
+          <div>
+            <dt>Latitude</dt>
+            <dd id="resultado-latitude" class="coordinate-value"></dd>
+          </div>
+          <div>
+            <dt>Longitude</dt>
+            <dd id="resultado-longitude" class="coordinate-value"></dd>
+          </div>
+        </dl>
+        <div class="detail-section">
+          <h3>Descrição da ocorrência</h3>
+          <p id="resultado-descricao" class="preserve-lines"></p>
+        </div>
+        <div class="agency-response">
+          <h3>Retorno do órgão responsável</h3>
+          <p id="resultado-resposta" class="preserve-lines"></p>
+        </div>
+        <section
+          id="resultado-historico"
+          class="history-section"
+          aria-label="Histórico de acompanhamento"
+        ></section>
+        <section
+          id="resultado-fotos"
+          class="photo-section"
+          aria-labelledby="resultado-fotos-titulo"
+          hidden
+        >
+          <h3 id="resultado-fotos-titulo">Fotografias da ocorrência</h3>
+        </section>
+        <a class="button button-secondary" href="./mapa.html"
+          >Ver mapa de ocorrências <span aria-hidden="true">↗</span></a
+        >
+      </section>
+      <aside class="academic-notice registration-notice">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <p>
+          <strong></strong><br />A consulta lê os registros salvos neste navegador. Use o mesmo
+          endereço e navegador utilizados no cadastro.
+        </p>
+      </aside>
+    </main>
+    <footer class="site-footer" data-footer></footer>
+    <noscript><p class="noscript">Ative o JavaScript para consultar as ocorrências.</p></noscript>
+  </body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#20323F" />
+    <title>Login administrativo | Ocorrências Urbanas</title>
+    <link rel="icon" href="../assets/marca.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/landing.css" />
+    <link rel="stylesheet" href="../css/publicas.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <script src="../js/storage.js" defer></script>
+    <script src="../js/app.js" defer></script>
+    <script src="../js/admin.js" defer></script>
+  </head>
+  <body class="admin-page" data-page="admin" data-root=".." data-admin="login">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="institutional-bar">
+      <div class="container">
+        <span>SOU · Gestão de ocorrências urbanas</span><span>Ambiente acadêmico</span>
+      </div>
+    </div>
+    <header class="site-header" data-header></header>
+    <main id="conteudo" class="registration-main container admin-main">
+      <p class="breadcrumb"><a href="../index.html">Início</a> / Login administrativo</p>
+      <div class="admin-login-layout">
+        <aside class="admin-login-intro" aria-labelledby="login-intro-titulo">
+          <span class="admin-wordmark" aria-hidden="true">SOU /</span>
+          <div>
+            <p class="eyebrow">GESTÃO E CUIDADO COM A CIDADE</p>
+            <h2 id="login-intro-titulo">Cada registro merece atenção.</h2>
+            <p>Acompanhe as ocorrências, organize o atendimento e mantenha o cidadão informado.</p>
+          </div>
+          <p class="admin-login-caption">
+            Sistema de Ocorrências Urbanas<br />Demonstração acadêmica · Versão 2.1
+          </p>
+        </aside>
+        <section class="form-card login-card" aria-labelledby="titulo">
+          <p class="eyebrow">ÁREA ADMINISTRATIVA</p>
+          <h1 id="titulo">Acesso administrativo</h1>
+          <p class="login-description">
+            Entre para acompanhar os registros e manter o cidadão informado.
+          </p>
+          <form id="admin-login" novalidate>
+            <div class="form-field">
+              <label for="admin-usuario">Usuário</label
+              ><input
+                id="admin-usuario"
+                name="usuario"
+                autocomplete="username"
+                required
+                aria-describedby="admin-mensagem"
+              />
+            </div>
+            <div class="form-field">
+              <label for="admin-senha">Senha</label
+              ><input
+                id="admin-senha"
+                name="senha"
+                type="password"
+                autocomplete="current-password"
+                required
+                aria-describedby="admin-mensagem"
+              />
+            </div>
+            <button class="button button-primary submit-button" type="submit">
+              Entrar <span aria-hidden="true">→</span>
+            </button>
+          </form>
+          <p id="admin-mensagem" class="visual-message" role="status" hidden></p>
+          <p class="demo-credentials">
+            <strong>Acesso de demonstração</strong><br />Usuário: <code>admin</code> · Senha:
+            <code>admin123</code>
+          </p>
+          <p class="field-help">
+            Autenticação apenas acadêmica, sem proteção real dos dados. A sessão permanece nesta aba
+            enquanto ela estiver aberta.
+          </p>
+          <a class="admin-home-link" href="../index.html"
+            ><span aria-hidden="true">←</span> Voltar à página inicial</a
+          >
+        </section>
+      </div>
+      <p class="storage-error" data-storage-error role="alert" hidden></p>
+    </main>
+    <footer class="site-footer" data-footer></footer>
+    <noscript><p class="noscript">Ative o JavaScript para acessar a administração.</p></noscript>
+  </body>
+</html>

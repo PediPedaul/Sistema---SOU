@@ -1,0 +1,156 @@
+/* Etapa 1.4: acesso cidadão e formulários de conta. Reutiliza o tema SOU. */
+:is(.landing-page, .public-page) .header-inner {
+  flex-wrap: wrap;
+  gap: 16px 20px;
+}
+.citizen-account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  max-width: 300px;
+}
+.citizen-account .landing-access {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+.citizen-name {
+  font-size: 13px;
+  color: var(--dark);
+  max-width: 104px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.citizen-panel {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--primary);
+  font-size: 12px;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.citizen-panel[aria-current="page"] {
+  font-weight: 600;
+}
+.citizen-logout {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--primary);
+  font-size: 13px;
+}
+.citizen-logout:hover {
+  background: var(--white);
+  border-color: var(--primary);
+}
+.citizen-notice {
+  flex-basis: 100%;
+  order: 5;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--primary);
+  color: var(--primary);
+  font-size: 12px;
+  background: var(--white);
+}
+.public-page .account-main {
+  max-width: 620px;
+}
+.public-page .account-main .registration-heading h1 {
+  font-size: clamp(36px, 4vw, 50px);
+}
+.public-page .account-card {
+  padding: 32px;
+  border-top: 2px solid var(--primary);
+}
+.public-page .account-password-help {
+  margin-top: 8px;
+}
+.account-switch {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  margin: 26px 0 8px;
+  font-size: 14px;
+}
+.account-switch a,
+.account-home,
+.account-public-note a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.account-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.account-home {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13px;
+}
+.account-public-note {
+  margin-top: 18px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.account-success {
+  text-align: center;
+}
+.account-success:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 6px;
+}
+.account-success h2 {
+  font: 400 32px/1.15 var(--font-editorial);
+  margin-bottom: 18px;
+}
+.account-success p {
+  font-size: 14px;
+  color: var(--muted);
+}
+@media (max-width: 1100px) {
+  :is(.landing-page, .public-page) .header-inner {
+    gap: 0;
+  }
+  .citizen-account {
+    order: 1;
+    margin-left: auto;
+  }
+  .citizen-account .landing-access {
+    margin-left: 0;
+  }
+}
+@media (max-width: 500px) {
+  .citizen-account {
+    order: 3;
+    width: 100%;
+    max-width: none;
+    justify-content: flex-end;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  :is(.landing-page, .public-page) .nav {
+    order: 4;
+  }
+  .citizen-name {
+    max-width: 140px;
+  }
+  .public-page .account-card {
+    padding: 24px 20px;
+  }
+  .account-success h2 {
+    font-size: 28px;
+  }
+}

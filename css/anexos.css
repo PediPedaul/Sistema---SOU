@@ -1,0 +1,162 @@
+/* Etapa 1.6: fotografias, com os tokens e componentes existentes do SOU. */
+.photo-recovery {
+  margin-block: 24px;
+}
+.photo-recovery summary {
+  cursor: pointer;
+  font-family: var(--font-editorial);
+  font-size: 22px;
+}
+.photo-recovery-list {
+  list-style: none;
+  padding: 0;
+}
+.photo-recovery-list li {
+  border-top: 1px solid var(--line);
+  padding-block: 18px;
+  overflow-wrap: anywhere;
+}
+.photo-recovery-list .field-help {
+  margin-block: 8px;
+}
+.photo-upload {
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+  margin-top: 28px;
+}
+.photo-upload .field-help {
+  margin-top: 12px;
+}
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-block: 20px;
+}
+.photo-grid:empty {
+  margin: 0;
+}
+.photo-card {
+  margin: 0;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px;
+  background: var(--white);
+}
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: 125px;
+  object-fit: contain;
+  background: var(--paper);
+  border-radius: 2px;
+}
+.photo-card figcaption {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-block: 9px;
+}
+.photo-card .button {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  font-size: 12px;
+}
+.photo-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+}
+.photo-open span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.photo-section {
+  border-block: 1px solid var(--line);
+  margin-block: 24px;
+  padding-block: 22px;
+}
+.photo-section h3 {
+  font-family: var(--font-editorial);
+}
+.photo-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.photo-decision {
+  border: 1px solid var(--line);
+  padding: 18px;
+  margin-top: 20px;
+}
+.photo-decision p {
+  font-size: 14px;
+}
+.photo-dialog {
+  width: min(900px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  overflow: auto;
+}
+.photo-dialog::backdrop {
+  background: rgb(20 35 45 / 80%);
+}
+.photo-dialog h3 {
+  font-family: var(--font-editorial);
+  margin-bottom: 14px;
+}
+.photo-dialog img {
+  display: block;
+  max-width: 100%;
+  max-height: 65dvh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  margin: 20px auto;
+}
+.photo-dialog p {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.photo-open:focus-visible,
+.photo-dialog button:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+@media (max-width: 800px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 450px) {
+  .photo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .photo-card img {
+    height: 170px;
+  }
+  .photo-actions {
+    flex-direction: column;
+  }
+  .photo-dialog {
+    padding: 16px;
+  }
+}

@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#20323F" />
+    <title>Dashboard administrativo | Ocorrências Urbanas</title>
+    <link rel="icon" href="../assets/marca.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/landing.css" />
+    <link rel="stylesheet" href="../css/publicas.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/anexos.css" />
+    <script src="../js/storage.js" defer></script>
+    <script src="../js/app.js" defer></script>
+    <script src="../js/dashboard.js" defer></script>
+    <script src="../js/admin.js" defer></script>
+    <script src="../js/anexos.js" defer></script>
+    <script src="../js/anexos-recuperacao.js" defer></script>
+  </head>
+  <body class="admin-page" data-page="admin" data-root=".." data-admin="dashboard">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="institutional-bar">
+      <div class="container">
+        <span>SOU · Gestão de ocorrências urbanas</span><span>Ambiente acadêmico</span>
+      </div>
+    </div>
+    <header class="site-header" data-header></header>
+    <main id="conteudo" class="registration-main container admin-main">
+      <p id="admin-mensagem" class="visual-message" role="status" hidden></p>
+      <div id="admin-conteudo" hidden>
+        <nav class="admin-toolbar" aria-label="Navegação administrativa">
+          <a href="./dashboard.html" aria-current="page">Dashboard</a
+          ><a href="#lista-titulo">Ocorrências</a><a href="../consultar.html">Consulta pública</a
+          ><button id="admin-sair" class="button button-secondary" type="button">
+            Sair <span aria-hidden="true">↗</span>
+          </button>
+        </nav>
+        <div class="registration-heading">
+          <p class="eyebrow">ÁREA ADMINISTRATIVA · VISÃO GERAL</p>
+          <h1>Painel de ocorrências</h1>
+          <p>Acompanhe os registros, organize a análise e mantenha o cidadão informado.</p>
+        </div>
+        <dl class="admin-stats" aria-label="Indicadores de todas as ocorrências">
+          <div>
+            <dt>Total de ocorrências</dt>
+            <dd id="admin-total">—</dd>
+          </div>
+          <div class="status-recebida">
+            <dt>Recebidas</dt>
+            <dd id="admin-recebidas">—</dd>
+          </div>
+          <div class="status-analise">
+            <dt>Em análise</dt>
+            <dd id="admin-analise">—</dd>
+          </div>
+          <div class="status-andamento">
+            <dt>Em andamento</dt>
+            <dd id="admin-andamento">—</dd>
+          </div>
+          <div class="status-resolvida">
+            <dt>Resolvidas</dt>
+            <dd id="admin-resolvidas">—</dd>
+          </div>
+          <div class="status-cancelada">
+            <dt>Canceladas</dt>
+            <dd id="admin-canceladas">—</dd>
+          </div>
+        </dl>
+        <section class="dashboard-analysis form-card" aria-labelledby="analise-titulo">
+          <p class="eyebrow">ANÁLISE DOS REGISTROS</p>
+          <h2 id="analise-titulo">Visão geral das ocorrências</h2>
+          <p class="field-help">
+            Indicadores e gráficos consideram toda a base disponível, independentemente dos filtros
+            da tabela.
+          </p>
+          <dl class="dashboard-metrics" aria-label="Indicadores adicionais">
+            <div>
+              <dt>Taxa de resolução</dt>
+              <dd id="admin-taxa">—</dd>
+            </div>
+            <div>
+              <dt>Alta prioridade (Alta + Urgente)</dt>
+              <dd id="admin-prioridade">—</dd>
+            </div>
+            <div>
+              <dt>Aguardando atendimento</dt>
+              <dd id="admin-aguardando">—</dd>
+            </div>
+            <div>
+              <dt id="admin-antigas-rotulo">Pendentes há 7 dias ou mais</dt>
+              <dd id="admin-antigas">—</dd>
+            </div>
+          </dl>
+          <p class="field-help">
+            Aguardando atendimento inclui Recebida e Em análise. A referência de
+            <span id="admin-limite-dias">7</span> dias é demonstrativa, não é prazo oficial de
+            atendimento ou SLA. Resolvidas e canceladas não entram nas pendências antigas.
+          </p>
+          <p id="admin-analise-vazia" class="field-help" role="status"></p>
+          <div class="dashboard-charts">
+            <section aria-labelledby="titulo-status">
+              <h3 id="titulo-status">Distribuição por status</h3>
+              <div id="grafico-status" class="dashboard-chart"></div>
+            </section>
+            <section aria-labelledby="titulo-tipos">
+              <h3 id="titulo-tipos">Ocorrências por tipo</h3>
+              <div id="grafico-tipos" class="dashboard-chart"></div>
+            </section>
+            <section aria-labelledby="titulo-gravidades">
+              <h3 id="titulo-gravidades">Distribuição por gravidade</h3>
+              <div id="grafico-gravidades" class="dashboard-chart"></div>
+            </section>
+          </div>
+        </section>
+        <section class="form-card admin-table-card" aria-labelledby="lista-titulo">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">ATENDIMENTO</p>
+              <h2 id="lista-titulo">Ocorrências cadastradas</h2>
+            </div>
+            <p>Os indicadores consideram todos os registros.</p>
+          </div>
+          <form id="admin-filtros" class="admin-filters" role="search">
+            <div class="form-field">
+              <label for="filtro-status">Status</label
+              ><select id="filtro-status">
+                <option value="">Todos</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="filtro-tipo">Tipo</label
+              ><select id="filtro-tipo">
+                <option value="">Todos</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="filtro-gravidade">Gravidade</label
+              ><select id="filtro-gravidade">
+                <option value="">Todas</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="filtro-busca">Protocolo ou descrição</label
+              ><input
+                id="filtro-busca"
+                type="search"
+                placeholder="Ex.: OC-2026-0001"
+                autocomplete="off"
+              />
+            </div>
+            <div class="form-field">
+              <label for="filtro-inicio">Data inicial de criação</label
+              ><input id="filtro-inicio" type="date" aria-describedby="admin-periodo-erro" />
+            </div>
+            <div class="form-field">
+              <label for="filtro-fim">Data final de criação</label
+              ><input id="filtro-fim" type="date" aria-describedby="admin-periodo-erro" />
+            </div>
+            <button id="limpar-filtros" class="button button-secondary" type="button">
+              Limpar filtros
+            </button>
+          </form>
+          <p id="admin-periodo-erro" class="visual-message is-error" role="status" hidden></p>
+          <div class="dashboard-controls">
+            <div class="form-field">
+              <label for="admin-ordem">Ordenar ocorrências</label
+              ><select id="admin-ordem">
+                <option value="recentes">Mais recentes primeiro</option>
+                <option value="antigas">Mais antigas primeiro</option>
+                <option value="gravidade-desc">Maior gravidade primeiro</option>
+                <option value="gravidade-asc">Menor gravidade primeiro</option>
+                <option value="status">Por status</option>
+                <option value="protocolo">Por protocolo</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="admin-tamanho">Registros por página</label
+              ><select id="admin-tamanho">
+                <option value="10">10 registros</option>
+                <option value="25">25 registros</option>
+                <option value="50">50 registros</option>
+              </select>
+            </div>
+            <button id="admin-exportar" type="button" class="button button-secondary" disabled>
+              Exportar relatório
+            </button>
+          </div>
+          <p class="field-help">
+            O CSV inclui todas as páginas filtradas, na ordem selecionada. Não inclui descrições,
+            respostas, contas ou fotografias e não é um backup completo.
+          </p>
+          <p id="admin-contagem" class="field-help" role="status">Carregando ocorrências…</p>
+          <p class="field-help admin-table-help">
+            Em telas menores, deslize a tabela na horizontal para acessar todas as colunas e ações.
+          </p>
+          <div
+            class="table-scroll"
+            tabindex="0"
+            role="region"
+            aria-label="Tabela de ocorrências com rolagem horizontal em telas pequenas"
+          >
+            <table class="occurrences-table">
+              <caption class="visually-hidden">
+                Ocorrências encontradas pelos filtros
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Protocolo</th>
+                  <th scope="col">Tipo</th>
+                  <th scope="col">Gravidade</th>
+                  <th scope="col">Data</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="admin-linhas"></tbody>
+            </table>
+          </div>
+          <nav class="dashboard-pagination" aria-label="Paginação das ocorrências">
+            <button id="admin-anterior" type="button" class="button button-secondary" disabled>
+              Página anterior
+            </button>
+            <span id="admin-pagina" role="status">Página 0 de 0</span>
+            <button id="admin-proxima" type="button" class="button button-secondary" disabled>
+              Próxima página
+            </button>
+          </nav>
+          <p id="admin-vazio" class="visual-message" hidden></p>
+        </section>
+        <details id="recuperacao-fotos" class="form-card photo-recovery">
+          <summary>Fotografias pendentes</summary>
+          <p class="field-help">
+            Arquivos de um cadastro interrompido podem permanecer neste navegador sem vínculo
+            comprovado. Eles são preservados e não impedem novos envios independentes. Nenhuma
+            associação automática é feita.
+          </p>
+          <p class="field-help">
+            Revise um arquivo por vez. Recupere uma cópia antes de considerar o descarte.
+            Fotografias referenciadas por ocorrências não aparecem aqui.
+          </p>
+          <button id="fotos-verificar" class="button button-secondary" type="button">
+            Verificar pendências
+          </button>
+          <p id="recuperacao-mensagem" class="visual-message" role="status" hidden></p>
+          <ul id="recuperacao-lista" class="photo-recovery-list"></ul>
+          <dialog
+            id="recuperacao-confirmacao"
+            class="photo-dialog"
+            aria-labelledby="recuperacao-titulo"
+            aria-describedby="recuperacao-arquivo"
+          >
+            <h3 id="recuperacao-titulo">Descartar esta fotografia?</h3>
+            <p id="recuperacao-arquivo"></p>
+            <p>
+              O descarte é irreversível e remove somente este arquivo do navegador. Recupere uma
+              cópia antes de confirmar. O vínculo com ocorrências será conferido novamente.
+            </p>
+            <div class="photo-actions">
+              <button
+                id="recuperacao-cancelar"
+                type="button"
+                class="button button-secondary"
+                autofocus
+              >
+                Cancelar
+              </button>
+              <button id="recuperacao-descartar" type="button" class="button">
+                Confirmar descarte desta fotografia
+              </button>
+            </div>
+          </dialog>
+        </details>
+        <aside class="academic-notice registration-notice">
+          <span class="notice-icon" aria-hidden="true">i</span>
+          <p>
+            <strong>Administração de demonstração</strong><br />O login é apenas acadêmico. Use
+            dados fictícios. A autenticação real será implementada com Supabase posteriormente.
+          </p>
+        </aside>
+      </div>
+    </main>
+    <footer class="site-footer" data-footer></footer>
+    <noscript><p class="noscript">Ative o JavaScript para acessar a administração.</p></noscript>
+  </body>
+</html>

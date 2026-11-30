@@ -1,0 +1,143 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Registre problemas urbanos, acompanhe o atendimento e contribua para uma cidade mais segura, limpa e organizada."
+    />
+    <meta name="theme-color" content="#20323F" />
+    <title>Início | Sistema de Gestão de Ocorrências Urbanas</title>
+    <link rel="icon" href="assets/marca.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/landing.css" />
+    <link rel="stylesheet" href="css/conta.css" />
+    <link rel="stylesheet" href="./css/acompanhamento.css" />
+    <script src="js/storage.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/cidadaos-storage.js" defer></script>
+    <script src="js/cidadao-auth.js" defer></script>
+    <script src="js/acompanhamento.js" defer></script>
+    <script src="js/cidadao-ui.js" defer></script>
+    <script src="js/notificacoes-ui.js" defer></script>
+  </head>
+  <body class="landing-page" data-page="inicio" data-root=".">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="institutional-bar">
+      <div class="container">
+        <span>Participação cidadã · Cuidado com a cidade</span><span>Projeto acadêmico</span>
+      </div>
+    </div>
+    <header class="site-header" data-header></header>
+    <main id="conteudo">
+      <section class="landing-indicators" aria-label="Panorama das ocorrências neste navegador">
+        <div class="container">
+          <p>
+            <span class="indicator-dot" aria-hidden="true"></span
+            ><strong data-stat="total">—</strong> ocorrências registradas
+          </p>
+          <p>
+            <span class="indicator-dot sage" aria-hidden="true"></span
+            ><strong data-stat="resolvidas">—</strong> resolvidas
+          </p>
+          <span class="indicator-context">Dados locais · demonstração</span>
+        </div>
+      </section>
+      <p class="container storage-error" data-storage-error role="alert" hidden></p>
+      <div class="landing-frame container">
+        <section class="landing-hero" aria-labelledby="titulo">
+          <div class="landing-copy">
+            <h1 id="titulo">Uma cidade melhor começa com você.</h1>
+            <p>
+              Registre problemas urbanos, acompanhe o atendimento e contribua para uma cidade mais
+              segura, limpa e organizada.
+            </p>
+            <div class="landing-actions">
+              <a class="button button-primary" href="nova-ocorrencia.html"
+                >Registrar ocorrência <span aria-hidden="true">→</span></a
+              >
+              <a class="button button-secondary" href="consultar.html">Consultar protocolo</a>
+            </div>
+          </div>
+          <figure class="landing-map">
+            <div class="map-drawing">
+              <img
+                src="assets/mapa-landing.svg"
+                width="600"
+                height="400"
+                alt="Ilustração de ruas, áreas verdes e marcadores de ocorrências em um mapa urbano."
+              />
+              <div class="map-example">
+                <p class="example-label">Exemplo ilustrativo</p>
+                <p class="example-type">Iluminação pública</p>
+                <p class="example-status"><span aria-hidden="true"></span> Em andamento</p>
+                <p class="example-caption">Cada registro é um passo<br />para uma cidade melhor.</p>
+              </div>
+            </div>
+            <figcaption>
+              <span aria-hidden="true">＋</span> Nossa cidade, nosso cuidado
+              <span aria-hidden="true">＋</span>
+            </figcaption>
+          </figure>
+        </section>
+        <section class="landing-services" aria-label="Serviços para o cidadão">
+          <a class="landing-service" href="nova-ocorrencia.html">
+            <span class="service-number" aria-hidden="true">01 /</span>
+            <h2>Reportar<br />problemas</h2>
+            <img
+              src="assets/01_reportar_problemas.png"
+              width="352"
+              height="303"
+              alt=""
+              decoding="async"
+            />
+            <p>Informe problemas urbanos de forma rápida e simples.</p>
+            <span class="service-link"
+              >Registrar ocorrência <span aria-hidden="true">↗</span></span
+            >
+          </a>
+          <a class="landing-service" href="consultar.html">
+            <span class="service-number" aria-hidden="true">02 /</span>
+            <h2>Acompanhar<br />andamento</h2>
+            <img
+              src="assets/02_acompanhar_andamento.png"
+              width="366"
+              height="284"
+              alt=""
+              decoding="async"
+            />
+            <p>Consulte o status e as respostas de suas solicitações.</p>
+            <span class="service-link">Consultar protocolo <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="landing-service" href="mapa.html">
+            <span class="service-number" aria-hidden="true">03 /</span>
+            <h2>Mapa de<br />ocorrências</h2>
+            <img
+              src="assets/03_mapa_ocorrencias.png"
+              width="425"
+              height="305"
+              alt=""
+              decoding="async"
+            />
+            <p>Explore as ocorrências registradas em sua cidade.</p>
+            <span class="service-link">Explorar o mapa <span aria-hidden="true">↗</span></span>
+          </a>
+        </section>
+        <aside class="landing-notice">
+          <span aria-hidden="true">i</span>
+          <p>
+            <strong>Demonstração acadêmica · Versão 2.1</strong> Os registros ficam apenas neste
+            navegador e não são enviados a um órgão público.
+          </p>
+        </aside>
+      </div>
+    </main>
+    <footer class="site-footer" data-footer></footer>
+    <noscript
+      ><p class="noscript">
+        Ative o JavaScript para carregar o menu, os indicadores e os dados locais do sistema.
+      </p></noscript
+    >
+  </body>
+</html>
